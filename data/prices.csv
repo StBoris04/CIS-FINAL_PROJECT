@@ -1,14 +1,14 @@
 item,package_size_g,price_usd,calories_per_100g,protein_g_per_100g,source,date_checked
-chicken_breast_raw,100,,120,22.5,USDA FDC approx,
-ground_turkey_93_lean,100,,170,21.0,USDA FDC approx,
-eggs_large,100,,143,12.6,USDA FDC approx,
-canned_tuna_in_water,100,,116,25.5,USDA FDC approx,
-black_beans_canned,100,,91,6.0,USDA FDC approx,
-firm_tofu,100,,144,17.3,USDA FDC approx,
-greek_yogurt_plain_nonfat,100,,59,10.2,USDA FDC approx,
-cottage_cheese_2pct,100,,81,11.1,USDA FDC approx,
-milk_2pct,100,,50,3.3,USDA FDC approx,
-cheddar_cheese,100,,403,25.0,USDA FDC approx,
+chicken_breast_raw,454,4.29,120,22.5,USDA FDC approx, 
+ground_turkey_93_lean,454,4.99,170,21.0,USDA FDC approx,TEST
+eggs_large,680,3.49,143,12.6,USDA FDC approx,TEST
+canned_tuna_in_water,142,1.29,116,25.5,USDA FDC approx,TEST
+black_beans_canned,425,1.19,91,6.0,USDA FDC approx,TEST
+firm_tofu,396,2.49,144,17.3,USDA FDC approx,TEST
+greek_yogurt_plain_nonfat,907,4.99,59,10.2,USDA FDC approx,TEST
+cottage_cheese_2pct,454,3.49,81,11.1,USDA FDC approx,TEST
+milk_2pct,3785,3.99,50,3.3,USDA FDC approx,TEST
+cheddar_cheese,227,2.99,403,25.0,USDA FDC approx,TEST
 white_rice_dry,100,,365,7.1,USDA FDC approx,
 rolled_oats_dry,100,,379,13.2,USDA FDC approx,
 pasta_dry,100,,371,13.0,USDA FDC approx,
