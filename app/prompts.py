@@ -27,6 +27,8 @@ def build_user_prompt(catalog: dict[str, Item], budget: float, diet: str,
         f"Diet: {diet}\n"
         f"Protein target: {protein_target:.0f} g per day\n\n"
         f"Price list (JSON):\n{json.dumps(prices, indent=2)}\n"
+        f"Vary the meals across the week. No two days should have the same meals.\n"
+        f"Every meal must combine at least two items, such as a protein with a carb or vegetable.\n"
     )
     if feedback:
         prompt += "\nYour previous plan failed these checks. Fix them and return a new plan:\n"
