@@ -16,9 +16,12 @@ class PlanRequest(BaseModel):
 
 @app.post("/plan")
 def create_plan(req: PlanRequest):
-    result = make_plan(req.budget, req.diet, req.protein_target)
+    try:
+        result = make_plan(req.budget, req.diet, req.protein_target)
+    except Exception as exc:
+        # Model or network failure: return a clear message instead of a 500.
+        raise HTTPException(status_code=503, detail=f"Plan generation failed: {exc}")
     if not result["ok"]:
-        # The model couldn't produce a valid plan within the retry limit.
         raise HTTPException(
             status_code=422,
             detail={"errors": result["errors"], "attempts": result["attempts"]},
