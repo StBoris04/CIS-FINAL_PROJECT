@@ -67,7 +67,8 @@ function renderShopping(plan) {
     .sort((a, b) => b[1] - a[1])
     .forEach(([item, grams]) => {
       const li = document.createElement("li");
-      li.textContent = `${item.replaceAll("_", " ")}: ${grams} g`;
+      li.textContent = item.replaceAll("_", " ");
+      li.dataset.total = `${grams} g`;
       shoppingEl.appendChild(li);
     });
   shoppingTitle.hidden = false;

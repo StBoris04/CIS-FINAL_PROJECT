@@ -3,43 +3,228 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f0d">
   <title>Budget Meal Planner</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; color: #222; }
-    form { display: grid; gap: 12px; margin-bottom: 24px; }
-    label { display: grid; gap: 4px; font-weight: 600; }
-    input, select, button { font-size: 16px; padding: 10px; border-radius: 8px; border: 1px solid #bbb; }
-    button { background: #1f6f43; color: white; border: none; cursor: pointer; }
+    :root {
+      --bg: #0b0f0d;
+      --surface: #131916;
+      --surface-2: #1a221e;
+      --line: #243029;
+      --ink: #e8efe9;
+      --muted: #8a998f;
+      --accent: #3ddc84;
+      --accent-ink: #04150b;
+      --danger-bg: #2a1414;
+      --danger-line: #5a2626;
+      --danger-ink: #ffb4b4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1000px 500px at 10% -10%, rgba(61, 220, 132, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar and hero */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      border: 1px solid rgba(61, 220, 132, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .hero { padding: 48px 0 28px; }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero p { margin: 0; color: var(--muted); max-width: 620px; }
+
+    /* Form card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    label {
+      display: grid;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    input, select {
+      font: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      width: 100%;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.15); }
+    button {
+      font: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--accent-ink);
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: transform 0.05s ease, filter 0.15s ease;
+    }
+    button:hover:not(:disabled) { filter: brightness(1.08); }
+    button:active:not(:disabled) { transform: scale(0.98); }
     button:disabled { opacity: 0.5; cursor: wait; }
-    .day { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
-    .meal { margin: 6px 0; }
-    .error { background: #fde8e8; color: #8a1c1c; padding: 12px; border-radius: 8px; }
-    .shopping li { margin: 4px 0; }
+
+    /* Status and errors */
+    #status { color: var(--muted); font-size: 0.92rem; min-height: 1.4em; margin: 18px 4px 0; }
+    .error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-line);
+      color: var(--danger-ink);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+    .error ul { margin: 8px 0 0; padding-left: 20px; }
+
+    /* Plan grid */
+    #plan {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .day {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .day h3 {
+      margin: 0 0 8px;
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(61, 220, 132, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .meal {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .meal:first-of-type { border-top: none; }
+
+    /* Shopping list */
+    #shopping-title {
+      margin: 36px 0 14px;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+    .shopping {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .shopping li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-transform: capitalize;
+      font-size: 0.92rem;
+    }
+    .shopping li::after {
+      content: attr(data-total);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
-  <h1>Budget Meal Planner</h1>
-  <form id="plan-form">
-    <label>Weekly budget (USD)
-      <input type="number" id="budget" min="1" step="1" value="80" required>
-    </label>
-    <label>Diet
-      <select id="diet">
-        <option value="high-protein">High protein</option>
-        <option value="balanced">Balanced</option>
-        <option value="vegetarian">Vegetarian</option>
-      </select>
-    </label>
-    <label>Protein target (g per day)
-      <input type="number" id="protein" min="1" max="400" step="1" value="100" required>
-    </label>
-    <button type="submit" id="submit">Build my plan</button>
-  </form>
-  <p id="status"></p>
-  <div id="errors"></div>
-  <div id="plan"></div>
-  <h2 id="shopping-title" hidden>Shopping list</h2>
-  <ul id="shopping" class="shopping"></ul>
+  <div class="wrap">
+    <nav>
+      <div class="brand"><span class="dot"></span>Meal Planner</div>
+      <span class="tag">Beta</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Eat well on a real budget.</h1>
+      <p>Set a weekly budget and protein target. The AI builds your week, and code checks every plan before you see it.</p>
+    </section>
+
+    <section class="card">
+      <form id="plan-form">
+        <label>Weekly budget (USD)
+          <input type="number" id="budget" min="1" step="1" value="80" required>
+        </label>
+        <label>Diet
+          <select id="diet">
+            <option value="high-protein">High protein</option>
+            <option value="balanced">Balanced</option>
+            <option value="vegetarian">Vegetarian</option>
+          </select>
+        </label>
+        <label>Protein target (g/day)
+          <input type="number" id="protein" min="1" max="400" step="1" value="100" required>
+        </label>
+        <button type="submit" id="submit">Build my plan</button>
+      </form>
+    </section>
+
+    <p id="status"></p>
+    <div id="errors"></div>
+    <div id="plan"></div>
+
+    <h2 id="shopping-title" hidden>Shopping list</h2>
+    <ul id="shopping" class="shopping"></ul>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
