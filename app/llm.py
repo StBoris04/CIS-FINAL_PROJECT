@@ -11,7 +11,7 @@ log = logging.getLogger(__name__)
 
 # Override with OPENAI_MODEL in .env if you want a different model.
 MODEL = os.getenv("OPENAI_MODEL", "gpt-5-mini")
-_client = OpenAI(timeout=30.0, max_retries=2)
+_client = OpenAI(timeout=120.0, max_retries=1)
 
 
 def ask_for_json(system: str, user: str) -> str:
@@ -27,3 +27,4 @@ def ask_for_json(system: str, user: str) -> str:
     text = response.choices[0].message.content or ""
     log.info("model=%s chars=%d", MODEL, len(text))
     return text
+
