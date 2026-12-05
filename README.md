@@ -5,7 +5,7 @@
 Builds a 7-day meal plan and shopping list from a weekly budget and diet goals. The AI proposes meals from a local price list; code checks every plan against the budget and macro targets before showing it.
 
 ## Team and roles
-- **CEO (Business Lead):** [name]. Research, business model, pitch.
+- **CEO (Business Lead):** Boris Mino. Research, business model, pitch.
 - **CPO (Product Lead):** [name]. Scope, price data, roadmap.
 - **CTO (Technical Lead):** [name]. Validator, planner, AI prompts.
 - **Builder:** [name]. UI, deployment, demo.
