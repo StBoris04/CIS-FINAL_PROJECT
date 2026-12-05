@@ -40,8 +40,6 @@ uvicorn app.main:app --reload
 - `data/prices.csv`: prices entered by hand from [store] on [date]. Prices are estimates and may be out of date.
 - `data/nutrition.csv`: per-100g values from USDA FoodData Central.
 
-## Plan format
-[Paste the agreed JSON schema here so the frontend and backend stay in sync.]
 
 ## Running the tests
 `pytest` runs the validator and catalog tests. These don't need an API key.
