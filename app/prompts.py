@@ -29,6 +29,12 @@ def build_user_prompt(catalog: dict[str, Item], budget: float, diet: str,
         f"Price list (JSON):\n{json.dumps(prices, indent=2)}\n"
         f"Vary the meals across the week. No two days should have the same meals.\n"
         f"Every meal must combine at least two items, such as a protein with a carb or vegetable.\n"
+        f"Each meal must be a real dish a person would cook or order, with a name that describes the dish,\n"
+        f"such as 'Black bean and rice burrito bowl' or 'Chicken, rice and broccoli stir-fry'.\n"
+        f"Never name a meal by listing ingredients, such as 'Chicken, rice and broccoli'.\n"
+        f"Use the items only as the ingredients of that dish.\n"
+        f"Do not put a single raw ingredient on its own as a meal, such as 'Eggs' or 'Milk'.\n"
+        f"Use simple, cookable combinations. Avoid meals with more than five items.\n"
     )
     if feedback:
         prompt += "\nYour previous plan failed these checks. Fix them and return a new plan:\n"
